@@ -9,8 +9,6 @@ const config: ExpoConfig = {
   icon: "./assets/images/icon.png",
   scheme: "photon",
   userInterfaceStyle: "automatic",
-  newArchEnabled: true,
-
   splash: {
     image: "./assets/images/splash-icon.png",
     resizeMode: "contain",
@@ -27,7 +25,6 @@ const config: ExpoConfig = {
       foregroundImage: "./assets/images/adaptive-icon.png",
       backgroundColor: "#ffffff",
     },
-    edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: "com.lindan.photondecode",
   },
@@ -39,6 +36,10 @@ const config: ExpoConfig = {
   },
 
   plugins: [
+    "expo-font",
+    "expo-web-browser",
+    "expo-splash-screen",
+    "expo-status-bar",
     "expo-router",
     [
       "react-native-vision-camera",

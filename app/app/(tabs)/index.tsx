@@ -11,7 +11,7 @@ export default function CameraScreen() {
   const handleCapture = (uri: string) => {
     // 1. Set the captured image URI in the global state
     setSelectedImage(uri);
-    
+
     // 2. Navigate to the preview screen
     router.push("/preview");
   };

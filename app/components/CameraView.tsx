@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, ActivityIndicator } from 'react-native';
-import { Camera, CameraDevice, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
+import { Camera, useCameraDevice, useCameraPermission } from 'react-native-vision-camera';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 interface CameraViewProps {
@@ -11,6 +11,9 @@ export function CameraView({ onCapture }: CameraViewProps) {
   const { hasPermission, requestPermission } = useCameraPermission();
   const device = useCameraDevice('back');
   const camera = useRef<Camera>(null);
+  const CameraComponent = Camera as unknown as React.ComponentType<any> | undefined;
+  const GestureDetectorComponent =
+    GestureDetector as unknown as React.ComponentType<any> | undefined;
   const [focusPoint, setFocusPoint] = useState<{ x: number, y: number } | undefined>();
 
   useEffect(() => {
@@ -83,10 +86,20 @@ export function CameraView({ onCapture }: CameraViewProps) {
     );
   }
 
+  if (!CameraComponent) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.permissionText}>
+          Camera component is unavailable in this build.
+        </Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       {/* Camera component */}
-      <Camera
+      <CameraComponent
         ref={camera}
         style={StyleSheet.absoluteFill}
         device={device}
@@ -96,12 +109,19 @@ export function CameraView({ onCapture }: CameraViewProps) {
       />
       
       {/* Gesture detector overlay - make sure it's above camera but below UI */}
-      <GestureDetector gesture={tapGesture}>
-        <View 
+      {GestureDetectorComponent ? (
+        <GestureDetectorComponent gesture={tapGesture}>
+          <View
+            style={[StyleSheet.absoluteFill, { backgroundColor: 'transparent' }]}
+            pointerEvents="auto"
+          />
+        </GestureDetectorComponent>
+      ) : (
+        <View
           style={[StyleSheet.absoluteFill, { backgroundColor: 'transparent' }]}
-          pointerEvents="auto"
+          pointerEvents="none"
         />
-      </GestureDetector>
+      )}
       
       {/* Focus indicator */}
       {focusPoint && (

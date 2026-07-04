@@ -6,8 +6,7 @@ import { Submission } from "@/lib/types";
 const STATUS_COLORS = {
   pending: '#aaa',    // Gray for in-progress
   processed: '#2ecc71', // Green for success
-  expired: '#f39c12',  // Orange for warning
-  error: '#e74c3c',    // Red for failure
+  failed: '#e74c3c', // Red for failure
 };
 
 // Use the status type directly from our Submission interface for consistency

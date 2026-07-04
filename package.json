@@ -26,5 +26,6 @@
     "url": "https://github.com/lindan4/PhotonDecode/issues"
   },
   "homepage": "https://github.com/lindan4/PhotonDecode#readme",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {}
 }
